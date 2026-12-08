@@ -28,7 +28,7 @@ Personal project — completely separate from Apple work.
 
 - No npm dependencies today. If any are ever added, commit an `.npmrc` pinning
   `registry=https://registry.npmjs.org` before the first lockfile is generated.
-  Apple's internal mirror (`npm.apple.com`, `artifacts.apple.com/artifactory/...`)
+  a private corporate mirror
   is unreachable from GitHub Actions and causes `ENOTFOUND` CI failures.
 - Audit before pushing: `../scripts/check-registry.sh` (add `--fix` to normalize).
 - No work credentials, internal hostnames, proprietary assets, or confidential
