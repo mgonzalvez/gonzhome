@@ -58,9 +58,11 @@ destination.
 ## Design direction
 
 GonzHome should feel like a useful, personal workshop directory rather than a
-generic product or marketing page. The current direction combines a clean,
-bookmarkable structure with enough color and illustration to feel welcoming to
-the PnP community.
+generic product or marketing page. Since 2026-12-11 it follows the portfolio's
+**Gonzhome PnP Design Standard** (`DESIGN-STANDARD.md` at the portfolio root;
+reference implementation `card_extractor/`) like every other PnP site, while
+keeping its gateway identity: the curated directory, community spaces, and the
+workbench hero illustration.
 
 ### Layout
 
@@ -75,13 +77,15 @@ the PnP community.
 
 ### Color and visual tone
 
-- Give each tile its own softly tinted background.
-- Keep color washes restrained—generally about 18–31% color mixed with the card
-  background—rather than using fully saturated blocks. The games and resources
-  tiles use the stronger end of that range so their distinct colors remain
-  apparent.
-- Use rounded corners, fine borders, and modest shadows for a tactile feel.
-- Favor friendly handmade details over glossy product-page effects.
+- Use the canonical denim-blue token block (light + dark) — opaque surfaces,
+  hairline borders, flat fills, radii 12/9/8/7 px.
+- Tiles are uniform `--surface-solid`; per-site identity comes from favicons,
+  category tags, and copy — not tinted backgrounds.
+- Community icon chips keep their platform brand hues (Facebook, Reddit, BGG,
+  YouTube); everything else stays in the family palette.
+- The hero craft scene is re-tuned to the token palette (denim cutting mat,
+  accent tools) and every SVG shape carries light-theme presentation
+  attributes so a stale-CSS load never renders black geometry.
 - Avoid making the page louder, busier, or more promotional than the current
   design.
 
@@ -97,13 +101,17 @@ the PnP community.
 
 ### Interaction and accessibility
 
-- Keep hover motion subtle: a small lift, restrained shadow, and clear arrow
-  feedback.
+- Follow the standard's interaction rules: no hover-lift (hover = border /
+  color / background change; transforms only on `:active` press), visible
+  focus rings with a forced-colors fallback, `touch-action: manipulation`,
+  44px targets, safe-area insets.
 - Support both light and dark themes; the selected theme is stored in
-  `localStorage`.
+  `localStorage` and the `theme-color` meta stays in sync.
 - Maintain responsive desktop, tablet, and phone layouts.
-- Preserve keyboard focus styles, semantic headings, a skip link, and
-  reduced-motion support.
+- Preserve keyboard focus styles, semantic headings, a skip link (to
+  `#main-content`), and reduced-motion support.
+- Version the stylesheet link (`styles.css?v=YYYYMMDD`) whenever tokens or
+  markup structure change together.
 
 ### Content voice
 

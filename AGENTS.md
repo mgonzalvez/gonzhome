@@ -10,8 +10,8 @@ Vanilla HTML/CSS/JS, no build step.
 | File | Role |
 |---|---|
 | `index.html` | Landing page (intro + apps list + About) |
-| `app.js` | Theme toggle, related-sites dropdown, app card rendering |
-| `styles.css` | Shared glass/gradient header styling used across the family |
+| `app.js` | Theme toggle + `theme-color` meta sync, year stamp |
+| `styles.css` | Gonzhome PnP Design Standard adoption (denim tokens, family header frame) |
 | `assets/`, `favicon.svg` | Imagery |
 | `.nojekyll` | Required — keeps GitHub Pages from choking on underscore folders |
 
@@ -21,6 +21,30 @@ Vanilla HTML/CSS/JS, no build step.
    site in the family.
 2. Theme is persisted in the `pnptools-theme`-style key and applied by an inline
    script before CSS loads. Never remove that script.
+
+## Design standard (adopted 2026-12-11)
+
+- GonzHome adopts the Gonzhome PnP Design Standard (portfolio root
+  `DESIGN-STANDARD.md`; reference implementation `card_extractor/`) while
+  keeping its gateway identity: curated directory, community spaces, and the
+  workbench hero illustration.
+- Canonical denim-blue token block verbatim (light + dark); the warm
+  paper/coral palette, webfonts (DM Sans/Fraunces), tinted tile backgrounds,
+  offset shadows, and hover-lift are gone. Dead CSS from earlier design
+  iterations (trust-strip, closing band, CSS-art card mockups) was deleted —
+  `styles.css` is now a single layer (~1450 lines, was ~2700).
+- The hero craft scene keeps its structure but is re-tuned to token colors
+  (denim mat, accent tools, dashed accent cut lines). **Every SVG shape
+  carries light-theme presentation attributes** — keep them when editing, so a
+  stale-CSS load never renders default-black geometry.
+- Community icon chips keep platform brand hues; all other surfaces are
+  uniform `--surface-solid`.
+- Accessibility: skip link → `#main-content`, sticky translucent header
+  (blur reserved for it), forced-colors focus fallback, `touch-action:
+  manipulation`, safe-area footer, 44px theme toggle, `theme-color` meta
+  synced in `app.js`.
+- Stylesheet link is versioned (`styles.css?v=YYYYMMDD`) — bump it whenever
+  tokens or markup structure change together.
 
 ## Registry & provenance rule (portfolio-wide)
 

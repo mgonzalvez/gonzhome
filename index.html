@@ -7,7 +7,7 @@
       name="description"
       content="GonzHome is a collection of free tools, directories, and resources for the print-and-play board gaming community."
     >
-    <meta name="theme-color" content="#f4efe5">
+    <meta name="theme-color" content="#f4f7fb" id="theme-color-meta">
     <meta property="og:title" content="GonzHome — Print. Cut. Play.">
     <meta
       property="og:description"
@@ -18,18 +18,23 @@
     <title>GonzHome — Print. Cut. Play.</title>
     <link rel="canonical" href="https://gonzhome.us">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261211">
     <script>
       document.documentElement.classList.add("js");
       try {
         const savedTheme = localStorage.getItem("gonzhome-theme");
-        const preferredDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.dataset.theme = savedTheme || (preferredDark ? "dark" : "light");
-      } catch (_) {}
+        const theme = savedTheme === "light" || savedTheme === "dark"
+          ? savedTheme
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      } catch (_) {
+        document.documentElement.dataset.theme = "light";
+      }
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#sites">Skip to the sites</a>
+    <a class="skip-link" href="#main-content">Skip to the sites</a>
 
     <header class="site-header">
       <a class="brand" href="/" aria-label="GonzHome, home">
@@ -46,17 +51,17 @@
       </nav>
 
       <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
-        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <circle cx="12" cy="12" r="3.5"></circle>
           <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
         </svg>
-        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <path d="M20.2 15.4A8.2 8.2 0 0 1 8.6 3.8 8.2 8.2 0 1 0 20.2 15.4Z"></path>
         </svg>
       </button>
     </header>
 
-    <main>
+    <main id="main-content">
       <section class="hero">
         <div class="hero-copy">
           <p class="eyebrow"><span></span> GonzHome by Martin Gonzalvez</p>
@@ -68,7 +73,7 @@
           <div class="hero-actions">
             <a class="button button-primary" href="#sites">
               Browse the directory
-              <svg viewBox="0 0 20 20" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <path d="M4 10h12M11 5l5 5-5 5"></path>
               </svg>
             </a>
@@ -80,99 +85,100 @@
           <svg class="craft-scene" viewBox="0 0 560 470">
             <defs>
               <pattern id="mat-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-                <path d="M20 0H0V20" class="mat-grid-line"></path>
-                <path d="M10 0V20M0 10H20" class="mat-grid-half"></path>
+                <path d="M20 0H0V20" class="mat-grid-line" fill="none" stroke="#ffffff" stroke-width="0.8" opacity="0.6"/>
+                <path d="M10 0V20M0 10H20" class="mat-grid-half" fill="none" stroke="#ffffff" stroke-width="0.45" opacity="0.4"/>
               </pattern>
               <filter id="craft-shadow" x="-20%" y="-20%" width="150%" height="150%">
-                <feDropShadow dx="7" dy="8" stdDeviation="0" class="svg-shadow"></feDropShadow>
+                <feDropShadow dx="7" dy="8" stdDeviation="0" class="svg-shadow" flood-color="#11141b" flood-opacity="0.16"/>
               </filter>
             </defs>
 
+            <!-- Presentation attributes are light-theme fallbacks; styles.css overrides them with tokens. -->
             <g class="trimmer" transform="rotate(4 284 247)">
-              <rect x="102" y="73" width="367" height="336" rx="10" class="trimmer-base"></rect>
-              <rect x="119" y="91" width="301" height="299" rx="3" class="trimmer-bed"></rect>
-              <path d="M145 91v299M195 91v299M245 91v299M295 91v299M345 91v299M395 91v299M119 141h301M119 191h301M119 241h301M119 291h301M119 341h301" class="trimmer-guides"></path>
-              <rect x="430" y="57" width="28" height="358" rx="13" class="trimmer-rail"></rect>
-              <rect x="422" y="118" width="44" height="74" rx="10" class="trimmer-handle"></rect>
-              <path d="M436 205v169" class="trimmer-cut"></path>
+              <rect x="102" y="73" width="367" height="336" rx="10" class="trimmer-base" fill="#fbfcff" stroke="#11141b" stroke-width="2"/>
+              <rect x="119" y="91" width="301" height="299" rx="3" class="trimmer-bed" fill="#ebf0f8" stroke="#11141b" stroke-width="2"/>
+              <path d="M145 91v299M195 91v299M245 91v299M295 91v299M345 91v299M395 91v299M119 141h301M119 191h301M119 241h301M119 291h301M119 341h301" class="trimmer-guides" fill="none" stroke="#11141b" stroke-width="0.8" opacity="0.25"/>
+              <rect x="430" y="57" width="28" height="358" rx="13" class="trimmer-rail" fill="#ffffff" stroke="#11141b" stroke-width="2"/>
+              <rect x="422" y="118" width="44" height="74" rx="10" class="trimmer-handle" fill="#2456b8" stroke="#11141b" stroke-width="2"/>
+              <path d="M436 205v169" class="trimmer-cut" fill="none" stroke="#11141b" stroke-width="1.5" stroke-dasharray="5 6"/>
             </g>
 
             <g class="mat" filter="url(#craft-shadow)" transform="rotate(-3 279 224)">
-              <rect x="110" y="50" width="348" height="348" rx="8" class="mat-surface"></rect>
-              <rect x="126" y="66" width="316" height="316" rx="3" fill="url(#mat-grid)" class="mat-grid"></rect>
-              <path d="M126 81h9M126 101h5M126 121h9M126 141h5M126 161h9M126 181h5M126 201h9M126 221h5M126 241h9M126 261h5M126 281h9M126 301h5M126 321h9M126 341h5M126 361h9" class="mat-ticks"></path>
+              <rect x="110" y="50" width="348" height="348" rx="8" class="mat-surface" fill="#e0e8f6" stroke="#11141b" stroke-width="2"/>
+              <rect x="126" y="66" width="316" height="316" rx="3" fill="url(#mat-grid)" stroke="none" class="mat-grid"/>
+              <path d="M126 81h9M126 101h5M126 121h9M126 141h5M126 161h9M126 181h5M126 201h9M126 221h5M126 241h9M126 261h5M126 281h9M126 301h5M126 321h9M126 341h5M126 361h9" class="mat-ticks" fill="none" stroke="#11141b" stroke-width="1" opacity="0.45"/>
             </g>
 
             <g class="print-sheet" filter="url(#craft-shadow)" transform="rotate(3 280 221)">
-              <rect x="183" y="80" width="194" height="282" rx="3" class="sheet-paper"></rect>
-              <path d="M173 96h14M183 70v14M373 70v14M373 96h14M173 346h14M183 358v14M373 358v14M373 346h14" class="crop-marks"></path>
-              <path d="M280 91v260M194 171h172M194 261h172" class="sheet-cut-lines"></path>
+              <rect x="183" y="80" width="194" height="282" rx="3" class="sheet-paper" fill="#ffffff" stroke="#11141b" stroke-width="2"/>
+              <path d="M173 96h14M183 70v14M373 70v14M373 96h14M173 346h14M183 358v14M373 358v14M373 346h14" class="crop-marks" fill="none" stroke="#737d8e" stroke-width="1.4"/>
+              <path d="M280 91v260M194 171h172M194 261h172" class="sheet-cut-lines" fill="none" stroke="#2456b8" stroke-width="1.4" stroke-dasharray="6 5" opacity="0.55"/>
 
               <g class="printed-card card-a">
-                <rect x="196" y="94" width="78" height="71" rx="3"></rect>
-                <circle cx="235" cy="118" r="14"></circle>
-                <path d="M211 146h49M220 154h31"></path>
+                <rect x="196" y="94" width="78" height="71" rx="3" fill="#fbfcff" stroke="#11141b" stroke-width="1.6"/>
+                <circle cx="235" cy="118" r="14" fill="none" stroke="#2456b8" stroke-width="1.8"/>
+                <path d="M211 146h49M220 154h31" fill="none" stroke="#2456b8" stroke-width="1.8"/>
               </g>
               <g class="printed-card card-b">
-                <rect x="286" y="94" width="78" height="71" rx="3"></rect>
-                <path d="m325 104 7 13 14 2-10 10 2 15-13-7-13 7 2-15-10-10 14-2Z"></path>
-                <path d="M299 154h52"></path>
+                <rect x="286" y="94" width="78" height="71" rx="3" fill="#fbfcff" stroke="#11141b" stroke-width="1.6"/>
+                <path d="m325 104 7 13 14 2-10 10 2 15-13-7-13 7 2-15-10-10 14-2Z" fill="none" stroke="#2456b8" stroke-width="1.8"/>
+                <path d="M299 154h52" fill="none" stroke="#2456b8" stroke-width="1.8"/>
               </g>
               <g class="printed-card card-c">
-                <rect x="196" y="177" width="78" height="78" rx="3"></rect>
-                <path d="M210 233c9-26 20-40 49-45-4 30-18 43-49 45Z"></path>
-                <path d="m215 228 38-34"></path>
+                <rect x="196" y="177" width="78" height="78" rx="3" fill="#fbfcff" stroke="#11141b" stroke-width="1.6"/>
+                <path d="M210 233c9-26 20-40 49-45-4 30-18 43-49 45Z" fill="none" stroke="#2456b8" stroke-width="1.8"/>
+                <path d="m215 228 38-34" fill="none" stroke="#2456b8" stroke-width="1.8"/>
               </g>
               <g class="printed-card card-d">
-                <rect x="286" y="177" width="78" height="78" rx="3"></rect>
-                <circle cx="325" cy="211" r="20"></circle>
-                <path d="M325 192v38M306 211h38"></path>
-                <path d="M302 244h46"></path>
+                <rect x="286" y="177" width="78" height="78" rx="3" fill="#fbfcff" stroke="#11141b" stroke-width="1.6"/>
+                <circle cx="325" cy="211" r="20" fill="none" stroke="#2456b8" stroke-width="1.8"/>
+                <path d="M325 192v38M306 211h38" fill="none" stroke="#2456b8" stroke-width="1.8"/>
+                <path d="M302 244h46" fill="none" stroke="#2456b8" stroke-width="1.8"/>
               </g>
               <g class="printed-card card-e">
-                <rect x="196" y="267" width="78" height="82" rx="3"></rect>
-                <path d="m235 280 25 20-10 34h-30l-10-34Z"></path>
-                <circle cx="235" cy="305" r="7"></circle>
+                <rect x="196" y="267" width="78" height="82" rx="3" fill="#fbfcff" stroke="#11141b" stroke-width="1.6"/>
+                <path d="m235 280 25 20-10 34h-30l-10-34Z" fill="none" stroke="#2456b8" stroke-width="1.8"/>
+                <circle cx="235" cy="305" r="7" fill="none" stroke="#2456b8" stroke-width="1.8"/>
               </g>
               <g class="printed-card card-f">
-                <rect x="286" y="267" width="78" height="82" rx="3"></rect>
-                <path d="M300 283h50v35h-50z"></path>
-                <path d="m302 313 13-15 10 10 9-8 14 13M301 335h48"></path>
+                <rect x="286" y="267" width="78" height="82" rx="3" fill="#fbfcff" stroke="#11141b" stroke-width="1.6"/>
+                <path d="M300 283h50v35h-50z" fill="none" stroke="#2456b8" stroke-width="1.8"/>
+                <path d="m302 313 13-15 10 10 9-8 14 13M301 335h48" fill="none" stroke="#2456b8" stroke-width="1.8"/>
               </g>
             </g>
 
             <g class="metal-ruler" filter="url(#craft-shadow)" transform="rotate(-42 135 354)">
-              <rect x="8" y="333" width="270" height="42" rx="4"></rect>
-              <path d="M29 333v19M49 333v11M69 333v19M89 333v11M109 333v19M129 333v11M149 333v19M169 333v11M189 333v19M209 333v11M229 333v19M249 333v11"></path>
-              <circle cx="260" cy="354" r="6"></circle>
+              <rect x="8" y="333" width="270" height="42" rx="4" fill="#fbfcff" stroke="#11141b" stroke-width="2"/>
+              <path d="M29 333v19M49 333v11M69 333v19M89 333v11M109 333v19M129 333v11M149 333v19M169 333v11M189 333v19M209 333v11M229 333v19M249 333v11" fill="none" stroke="#737d8e" stroke-width="1.4"/>
+              <circle cx="260" cy="354" r="6" fill="#fbfcff" stroke="#11141b" stroke-width="2"/>
             </g>
 
             <g class="craft-knife" filter="url(#craft-shadow)" transform="rotate(31 450 220)">
-              <path d="m434 45 21-1 4 72-25 1Z" class="knife-blade"></path>
-              <path d="m438 45 7-33 9 32Z" class="knife-tip"></path>
-              <rect x="431" y="108" width="31" height="190" rx="12" class="knife-handle"></rect>
-              <path d="M437 137h19M436 156h21M437 175h19M436 194h21M437 213h19M436 232h21M437 251h19" class="knife-grip"></path>
-              <rect x="435" y="278" width="23" height="32" rx="8" class="knife-cap"></rect>
+              <path d="m434 45 21-1 4 72-25 1Z" class="knife-blade" fill="#fbfcff" stroke="#11141b" stroke-width="2"/>
+              <path d="m438 45 7-33 9 32Z" class="knife-tip" fill="#fbfcff" stroke="#11141b" stroke-width="2"/>
+              <rect x="431" y="108" width="31" height="190" rx="12" class="knife-handle" fill="#2456b8" stroke="#11141b" stroke-width="2"/>
+              <path d="M437 137h19M436 156h21M437 175h19M436 194h21M437 213h19M436 232h21M437 251h19" class="knife-grip" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+              <rect x="435" y="278" width="23" height="32" rx="8" class="knife-cap" fill="#2456b8" stroke="#11141b" stroke-width="2"/>
             </g>
 
             <g class="scissors" filter="url(#craft-shadow)" transform="rotate(-5 461 351)">
-              <path d="M461 351 382 229" class="scissor-blade-outline"></path>
-              <path d="M461 351 382 229" class="scissor-blade-fill"></path>
-              <path d="M461 351 535 226" class="scissor-blade-outline"></path>
-              <path d="M461 351 535 226" class="scissor-blade-fill"></path>
-              <path d="M456 359 433 378M467 359l25 19" class="scissor-neck-outline"></path>
-              <path d="M456 359 433 378M467 359l25 19" class="scissor-neck-fill"></path>
-              <circle cx="420" cy="395" r="30" class="scissor-ring"></circle>
-              <circle cx="504" cy="395" r="30" class="scissor-ring"></circle>
-              <circle cx="420" cy="395" r="14" class="scissor-hole"></circle>
-              <circle cx="504" cy="395" r="14" class="scissor-hole"></circle>
-              <circle cx="461" cy="352" r="9" class="scissor-pivot"></circle>
+              <path d="M461 351 382 229" class="scissor-blade-outline" fill="none" stroke="#11141b" stroke-width="7"/>
+              <path d="M461 351 382 229" class="scissor-blade-fill" fill="none" stroke="#fbfcff" stroke-width="4"/>
+              <path d="M461 351 535 226" class="scissor-blade-outline" fill="none" stroke="#11141b" stroke-width="7"/>
+              <path d="M461 351 535 226" class="scissor-blade-fill" fill="none" stroke="#fbfcff" stroke-width="4"/>
+              <path d="M456 359 433 378M467 359l25 19" class="scissor-neck-outline" fill="none" stroke="#11141b" stroke-width="7"/>
+              <path d="M456 359 433 378M467 359l25 19" class="scissor-neck-fill" fill="none" stroke="#fbfcff" stroke-width="4"/>
+              <circle cx="420" cy="395" r="30" class="scissor-ring" fill="#fbfcff" stroke="#11141b" stroke-width="2"/>
+              <circle cx="504" cy="395" r="30" class="scissor-ring" fill="#fbfcff" stroke="#11141b" stroke-width="2"/>
+              <circle cx="420" cy="395" r="14" class="scissor-hole" fill="#e0e8f6" stroke="#11141b" stroke-width="2"/>
+              <circle cx="504" cy="395" r="14" class="scissor-hole" fill="#e0e8f6" stroke="#11141b" stroke-width="2"/>
+              <circle cx="461" cy="352" r="9" class="scissor-pivot" fill="#2456b8" stroke="#11141b" stroke-width="2"/>
             </g>
 
             <g class="paper-scraps">
-              <path d="m63 108 43 14-34 31Z"></path>
-              <path d="m482 71 37 20-32 22Z"></path>
-              <path d="m56 423 38-30 10 44Z"></path>
+              <path d="m63 108 43 14-34 31Z" fill="#fbfcff" stroke="#11141b" stroke-width="1.6"/>
+              <path d="m482 71 37 20-32 22Z" fill="#fbfcff" stroke="#11141b" stroke-width="1.6"/>
+              <path d="m56 423 38-30 10 44Z" fill="#fbfcff" stroke="#11141b" stroke-width="1.6"/>
             </g>
           </svg>
         </div>
