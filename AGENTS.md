@@ -39,6 +39,9 @@ Vanilla HTML/CSS/JS, no build step.
   stale-CSS load never renders default-black geometry.
 - Community icon chips keep platform brand hues; all other surfaces are
   uniform `--surface-solid`.
+- No decorative eyebrow kickers: the hero byline eyebrow was removed
+  (2026-12-11b). The directory `.section-number` labels stay — they are
+  functional navigation for the long directory, the standard's exception.
 - Accessibility: skip link → `#main-content`, sticky translucent header
   (blur reserved for it), forced-colors focus fallback, `touch-action:
   manipulation`, safe-area footer, 44px theme toggle, `theme-color` meta
